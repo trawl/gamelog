@@ -270,6 +270,11 @@ class ScoreSpinBox(QWidget):
 
     def setReadOnly(self, ro: bool) -> None:
         self.line_edit.setReadOnly(ro)
+        # Qt restyles the field when this changes, which on macOS can bring
+        # back the native focus ring around the stylesheet's own border.
+        self.line_edit.setAttribute(
+            QtCore.Qt.WidgetAttribute.WA_MacShowFocusRect, False
+        )
         self.up_button.setDisabled(ro)
         self.down_button.setDisabled(ro)
 
