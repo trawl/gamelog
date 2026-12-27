@@ -49,6 +49,7 @@ pause/resume for matches that span several sittings.
 | Azul / Summer Pavilion | 4 | Tile-drafting board game, original and Summer Pavilion editions, with their end-of-game bonuses |
 | Carcassonne | 6 | Tile-laying board game (home scoring) |
 | Catan | 6 | Trading and building board game; tracks settlements, cities, longest road, largest army and VP cards |
+| Flip7 | 12 | Push-your-luck card game |
 | Parchís | 6 | Classic Spanish board game; tracks goals scored and kills per turn |
 | Phase 10 / Master | 6 | Rummy-style card game, Standard and Master editions |
 | Pocha | 6 | Spanish trick-taking / bidding card game |
