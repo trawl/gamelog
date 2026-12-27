@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.6.0](https://github.com/trawl/gamelog/compare/v2.5.0...v2.6.0) (2026-12-27)
+
+
+### Features
+
+* add Flip 7 and keep Scrabble and Qwirkle bonuses on resume ([ddf3750](https://github.com/trawl/gamelog/commit/ddf3750893acfb645240b78ee3ece582c85a76f2))
+* **flip7:** add the Flip 7 game ([8e24b13](https://github.com/trawl/gamelog/commit/8e24b1395d3a5041fcdcebb33d705e0442347654))
+
+
+### Bug Fixes
+
+* **scrabble:** keep bonus tallies when resuming or loading a match ([ab3d4b4](https://github.com/trawl/gamelog/commit/ab3d4b4ab6c75a77fa17d514f38ff7d2f93c3445))
+
 ## [2.5.0](https://github.com/trawl/gamelog/compare/v2.4.0...v2.5.0) (2026-11-04)
 
 
