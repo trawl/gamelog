@@ -447,29 +447,17 @@ class GenericRoundMatch(GenericMatch):
             (idMatch,),
         )
 
-        currentr = 0
-        currentp = ""
-        extras: dict[str, dict] = {}
+        # Games may store rows only for non-zero statistics, so rounds (and
+        # players) can be missing: place each row by its own idRound.
+        extras: dict[tuple[int, str], dict] = {}
         for row in cur:
-            if row["idRound"] != currentr:
-                if len(extras):
-                    for player, extra in extras.items():
-                        self.rounds[currentr - 1].addExtraInfo(player, extra)
-                extras = {}
-                currentp = ""
-                currentr += 1
-
-            if str(row["nick"]) != currentp:
-                currentp = str(row["nick"])
-                extras[currentp] = {}
-
-            extras[currentp].update(
-                self.resumeExtraInfo(currentp, str(row["key"]), str(row["value"]))
+            player = str(row["nick"])
+            extras.setdefault((int(row["idRound"]), player), {}).update(
+                self.resumeExtraInfo(player, str(row["key"]), str(row["value"]))
             )
-
-        if len(extras):
-            for player, extra in extras.items():
-                self.rounds[currentr - 1].addExtraInfo(player, extra)
+        for (idround, player), extra in extras.items():
+            if 0 < idround <= len(self.rounds):
+                self.rounds[idround - 1].addExtraInfo(player, extra)
 
         cur = db.execute(
             "SELECT idRound,nick,eventType,target,value FROM RoundEvents "

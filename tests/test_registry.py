@@ -9,6 +9,7 @@ EXPECTED_GAMES = {
     "Azul Summer Pavilion",
     "Carcassonne",
     "Catan",
+    "Flip7",
     "Phase10",
     "Phase10Master",
     "Pocha",

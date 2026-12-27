@@ -26,6 +26,12 @@ class QwirkleMatch(GenericRoundMatch):
     def getBonuses(self) -> dict:
         return self.bonuses
 
+    def resumeExtraInfo(self, player: str, key: str, value: str) -> dict:
+        """Decode a persisted bonus-tally row."""
+        if key in self.bonuses:
+            return {key: int(value)}
+        return {}
+
     def flushToDB(self) -> None:
         """Persist the base match plus each entry's qwirkle-bonus count."""
         super().flushToDB()
@@ -104,10 +110,8 @@ class QwirkleEntry(GenericEntry):
         self.bonuses: dict[str, int] = {"qwirkles": 0}
 
     def addExtraInfo(self, player: str, extras: dict) -> None:
-        try:
-            self.bonuses = extras
-        except KeyError:
-            pass
+        """Record the bonus tallies for this entry, keeping every key."""
+        self.bonuses = {**self.bonuses, **extras}
 
     def getBonuses(self) -> dict:
         return self.bonuses

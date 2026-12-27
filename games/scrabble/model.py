@@ -26,6 +26,12 @@ class ScrabbleMatch(GenericRoundMatch):
     def getBonuses(self) -> dict:
         return self.bonuses
 
+    def resumeExtraInfo(self, player: str, key: str, value: str) -> dict:
+        """Decode a persisted bonus-tally row."""
+        if key in self.bonuses:
+            return {key: int(value)}
+        return {}
+
     def flushToDB(self) -> None:
         """Persist the base match plus each entry's non-zero bonus tallies."""
         super().flushToDB()
@@ -104,11 +110,8 @@ class ScrabbleEntry(GenericEntry):
         self.bonuses = {"dl": 0, "tl": 0, "dw": 0, "tw": 0, "bingo": 0}
 
     def addExtraInfo(self, player: str, extras: dict) -> None:
-        """Record the bonus tallies for this entry from ``extras``."""
-        try:
-            self.bonuses = extras
-        except KeyError:
-            pass
+        """Record the bonus tallies for this entry, keeping every key."""
+        self.bonuses = {**self.bonuses, **extras}
 
     def getBonuses(self) -> dict:
         return self.bonuses
