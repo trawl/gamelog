@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.1](https://github.com/trawl/gamelog/compare/v2.6.0...v2.6.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ui:** keep the macOS focus ring off the score fields ([70545de](https://github.com/trawl/gamelog/commit/70545de678587a6c1fc93e75043dc2377c36ff11))
+* **ui:** keep the macOS focus ring off the score fields ([f51b636](https://github.com/trawl/gamelog/commit/f51b636635c3dbc591e86d13af961309389082a7))
+
 ## [2.6.0](https://github.com/trawl/gamelog/compare/v2.5.0...v2.6.0) (2026-12-27)
 
 
