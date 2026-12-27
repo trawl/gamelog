@@ -394,6 +394,10 @@ The tool exposes no orientation option, so landscape and the version (read from
 `SECTION_KEY` environment overrides. The APK lands in `dist/`. The tool wipes
 `.buildozer/` and `deployment/` at the start of every run.
 
+Buildozer installs the newest Android build-tools that `sdkmanager` lists,
+preview releases included, which may then fail to install. The script patches the
+installed buildozer to consider stable releases only.
+
 ### python-for-android patches
 The Qt bootstrap's `PythonActivity` needs three fixes, which `build_android.sh`
 applies to a local copy of python-for-android at the commit the tool pins:

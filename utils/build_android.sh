@@ -27,6 +27,10 @@
 # pinned commit, so we keep a local copy with the missing super call committed
 # on top and make buildozer clone and reset to that instead.
 #
+# buildozer installs the newest Android build-tools sdkmanager lists, preview
+# releases included, and those cannot always be installed (38.0.0rc2 is listed
+# but "not found"). We patch the installed buildozer to skip previews.
+#
 # Usage: utils/build_android.sh
 # Environment overrides:
 #   PYSIDE_ANDROID_VERSION  wheel version      (default: 6.12.0)
@@ -129,6 +133,31 @@ prepare_patched_p4a() {
     export GIT_CONFIG_VALUE_0="$url"
 }
 
+# patch_buildozer: make the installed buildozer ignore preview build-tools.
+patch_buildozer() {
+    local tool python
+    tool="$(command -v pyside6-android-deploy)"
+    python="$(head -n 1 "$tool" | sed 's/^#!//')"
+    "$python" - <<'PY'
+import os
+from pathlib import Path
+
+import buildozer.targets.android
+
+source = Path(buildozer.targets.android.__file__)
+text = source.read_text()
+listed = "build_tools_versions.append(parse(version))\n"
+stable = "if not parse(version).is_prerelease:\n                " + listed
+if stable not in text:
+    if text.count(listed) != 1:
+        raise SystemExit(f"could not patch {source}")
+    # Replace the file rather than rewrite it: uv may hardlink it to its cache.
+    patched = source.with_suffix(".patched")
+    patched.write_text(text.replace(listed, stable))
+    os.replace(patched, source)
+PY
+}
+
 PYSIDE_WHEEL="$(fetch_wheel pyside6)"
 SHIBOKEN_WHEEL="$(fetch_wheel shiboken6)"
 
@@ -155,6 +184,7 @@ APP_VERSION="$(sed -n 's/^__version__ = "\(.*\)".*/\1/p' core/_version.py)"
 [ -n "$APP_VERSION" ] || { echo "could not read core/_version.py" >&2; exit 1; }
 export APP_ORIENTATION=landscape APP_VERSION
 prepare_patched_p4a
+patch_buildozer
 pyside6-android-deploy --name "Gamelog" \
     --wheel-pyside="$PYSIDE_WHEEL" --wheel-shiboken="$SHIBOKEN_WHEEL" -c "$SPEC"
 
